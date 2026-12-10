@@ -1,0 +1,262 @@
+//import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+//import com.qualcomm.robotcore.hardware.CRServo;
+//import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+//import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+//import com.qualcomm.robotcore.hardware.DcMotor;
+//import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+//import com.qualcomm.robotcore.hardware.Servo;
+//import com.qualcomm.robotcore.util.ElapsedTime;
+//import com.qualcomm.robotcore.util.Range;
+//
+////for OnBot
+//@TeleOp(name="Drive", group="2026")
+//public class Drive extends OpMode
+//{
+//    //drivetrain
+//    private static double SPEED = 1;
+//    private static double TURN_SPEED = 1;
+//
+//    //power levels
+//    private static double intakePower = 1;
+//    private static double outtakePower = 0.8;
+//    private static double transferPower = 0.6;
+//    private static double turretPower = 0.05;
+//    private static double turretStopPosition = 0.5;
+//
+//    // Declare OpMode members.
+//    private ElapsedTime runtime = new ElapsedTime();
+//    //private DcMotor leftDrive = null;
+//    //private DcMotor rightDrive = null;
+//
+//    //motors
+//    private DcMotor fr;
+//    private DcMotor fl;
+//    private DcMotor br;
+//    private DcMotor bl;
+//
+//    private DcMotor i;
+//    private DcMotor o;
+//    private DcMotor t;
+//    private CRServo turret1;
+//    private CRServo turret2;
+//
+//    //gamepad
+//    boolean prevRT, currRT = false;
+//    boolean prevLT, currLT = false;
+//    boolean prevRB, currRB = false;
+//    boolean prevLB, currLB = false;
+//    boolean prevA = false;
+//    boolean currA = false;
+//    boolean prevDpadRight = false;
+//    boolean currDpadRight = false;
+//    boolean prevDpadLeft = false;
+//    boolean currDpadLeft = false;
+//
+//    /*
+//     * Code to run ONCE when the driver hits INIT
+//     */
+//    @Override
+//    public void init() {
+//        telemetry.addData("Status", "Initialized");
+//
+//        // Initialize the hardware variables. Note that the strings used here as parameters
+//        // to 'get' must correspond to the names assigned during the robot configuration
+//        // step (using the FTC Robot Controller app on the phone).
+//        fr  = hardwareMap.get(DcMotor.class, "fr");
+//        fl = hardwareMap.get(DcMotor.class, "fl");
+//        br  = hardwareMap.get(DcMotor.class, "br");
+//        bl = hardwareMap.get(DcMotor.class, "bl");
+//
+//        i = hardwareMap.get(DcMotor.class, "i");
+//        o = hardwareMap.get(DcMotor.class, "o");
+//        t = hardwareMap.get(DcMotor.class, "t");
+//        turret1 = hardwareMap.get(CRServo.class, "turret1");
+//        turret2 = hardwareMap.get(CRServo.class, "turret2");
+//
+//        fr.setDirection(DcMotor.Direction.REVERSE);
+//        br.setDirection(DcMotor.Direction.REVERSE);
+////        i.setDirection(DcMotor.Direction.REVERSE);
+////        o.setDirection(DcMotor.Direction.REVERSE);
+//        t.setDirection(DcMotor.Direction.REVERSE);
+//
+//        // Tell the driver that initialization is complete.
+//        telemetry.addData("Status", "Hardware initialized");
+//    }
+//
+//    /*
+//     * Code to run REPEATEDLY after the driver hits INIT, but before they hit START
+//     */
+//    @Override
+//    public void init_loop() {
+//    }
+//
+//    /*
+//     * Code to run ONCE when the driver hits START
+//     */
+//    @Override
+//    public void start() {
+//        runtime.reset();
+//
+//        fr.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//        fl.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//        br.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//        bl.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+//
+//        telemetry.addData("Encoders reset", "");
+//        telemetry.update();
+//
+//        fr.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        fl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        br.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        bl.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+////        fr.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+////        fl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+////        br.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+////        bl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//
+//        telemetry.addData("Motors set to run using encoder", "");
+//        telemetry.update();
+//
+//        fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//
+//        o.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//
+//        telemetry.addData("Zero power behavior set to brake", "");
+//        telemetry.update();
+//    }
+//
+//    /*
+//     * Code to run REPEATEDLY after the driver hits START but before they hit STOP
+//     */
+//    @Override
+//    public void loop() {
+//        //drivetrain
+//        //https://gm0.org/en/latest/docs/software/tutorials/mecanum-drive.html
+//        //forward flipped
+//        double forwardY = gamepad1.left_stick_y;
+//        double strafeX = -gamepad1.left_stick_x * 1.1;
+//        double turn = -gamepad1.right_stick_x * TURN_SPEED;
+//
+//        double denominator = Math.max(Math.abs(forwardY) + Math.abs(strafeX) + Math.abs(turn), 1);
+//        double frPower = SPEED * (forwardY - strafeX - turn) / denominator;
+//        double flPower = SPEED * (forwardY + strafeX + turn) / denominator;
+//        double brPower = SPEED * (forwardY + strafeX - turn) / denominator;
+//        double blPower = SPEED * (forwardY - strafeX + turn) / denominator;
+//
+//        // telemetry.addData("Forward Y: ", forwardY);
+//        // telemetry.addData("Strafe X: ", strafeX);
+//        // telemetry.addData("Turn: ", turn);
+//        // telemetry.addData("Denominator: ", denominator);
+//        // telemetry.addData("fr Power: ", frPower);
+//        // telemetry.update();
+//
+//        fr.setPower(frPower);
+//        fl.setPower(flPower);
+//        br.setPower(brPower);
+//        bl.setPower(blPower);
+//
+//        boolean left_trigger_pressed = gamepad2.left_trigger > 0.1;
+//        boolean right_trigger_pressed = gamepad2.right_trigger > 0.1;
+//
+//        //left trigger intake hold
+//        prevLT = currLT;
+//        currLT = left_trigger_pressed;
+//        if (currLT && !prevLT)
+//        {
+//            i.setPower(intakePower);
+//        }
+//        else if (prevLT && !currLT)
+//        {
+//            i.setPower(0);
+//        }
+//
+//        //right trigger outtake toggle
+//        prevRT = currRT;
+//        currRT = right_trigger_pressed;
+//        if (currRT && !prevRT)
+//        {
+//            if (o.getPower() == 0)
+//            {
+//                o.setPower(outtakePower);
+//            }
+//            else
+//            {
+//                o.setPower(0);
+//            }
+//        }
+//
+//        //left bumper transfer hold
+//        prevLB = currLB;
+//        currLB = gamepad2.left_bumper;
+//        if (currLB && !prevLB)
+//        {
+//            t.setPower(transferPower);
+//        }
+//        else if (prevLB && !currLB)
+//        {
+//            t.setPower(0);
+//        }
+//
+//        //right bumper both intake and transfer hold
+//        prevRB = currRB;
+//        currRB = gamepad2.right_bumper;
+//        if (currRB && !prevRB)
+//        {
+//            i.setPower(intakePower);
+//            t.setPower(transferPower);
+//        }
+//        else if (prevRB && !currRB)
+//        {
+//            i.setPower(0);
+//            o.setPower(0);
+//        }
+//
+//        //A hold backward
+//        prevA = currA;
+//        currA = gamepad2.a;
+//        if (currA && !prevA)
+//        {
+//            i.setPower(-intakePower);
+//            t.setPower(-transferPower);
+//        }
+//        else if (prevA && !currA) {
+//            i.setPower(0);
+//            t.setPower(0);
+//        }
+//
+//        prevDpadRight = currDpadRight;
+//        currDpadRight = gamepad2.dpad_right;
+//        if (currDpadRight && !prevDpadRight)
+//        {
+//            turret1.setPosition(turretStopPosition + turretPower);
+//            turret2.setPosition(turretStopPosition + turretPower);
+//        }
+//        else if (prevDpadRight && !currDpadRight) {
+//            turret1.setPosition(turretStopPosition);
+//            turret2.setPosition(turretStopPosition);
+//        }
+//
+//        prevDpadLeft = currDpadLeft;
+//        currDpadLeft = gamepad2.dpad_left;
+//        if (currDpadLeft && !prevDpadLeft)
+//        {
+//            turret1.setPosition(turretStopPosition - turretPower);
+//            turret2.setPosition(turretStopPosition - turretPower);
+//        }
+//        else if (prevDpadLeft && !currDpadLeft) {
+//            turret1.setPosition(turretStopPosition);
+//            turret2.setPosition(turretStopPosition);
+//        }
+//    } //end of loop()
+//
+//    /*
+//     * Code to run ONCE after the driver hits STOP
+//     */
+//    @Override
+//    public void stop() {
+//    }
+//
+//}
