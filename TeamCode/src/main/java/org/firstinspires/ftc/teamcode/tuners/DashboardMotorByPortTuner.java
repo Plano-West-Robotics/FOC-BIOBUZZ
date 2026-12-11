@@ -66,11 +66,18 @@ public class DashboardMotorByPortTuner extends OpMode {
         }
     }
 
+    double maxVelocity = 0.0;
     @Override
     public void loop() {
         for (Pair<String, DcMotorEx> pair : this.motors) {
             telemetry.addData(pair.first, pair.second.getCurrentPosition());
             telemetry.addData(pair.first, pair.second.getVelocity());
+            double vel = pair.second.getVelocity();
+            if (vel > maxVelocity)
+            {
+                maxVelocity = vel;
+            }
+            telemetry.addData("max velocity: ",  maxVelocity);
         }
         telemetry.update();
     }

@@ -33,13 +33,29 @@ public class Transfer {
 
     /***
      *
-     * @param on true to turn on intake, false to turn off
+     * @param on true to turn on transfer, false to turn off
      */
     public void setTransferOn(boolean on)
     {
         if (on)
         {
             transferMotor.setPower(TRANSFER_POWER);
+        }
+        else
+        {
+            transferMotor.setPower(0);
+        }
+    }
+
+    /***
+     *
+     * @param on true to turn on transfer backward, false to turn off
+     */
+    public void setTransferOnBackward(boolean on)
+    {
+        if (on)
+        {
+            transferMotor.setPower(-TRANSFER_POWER);
         }
         else
         {

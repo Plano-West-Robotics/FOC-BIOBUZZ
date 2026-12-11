@@ -20,8 +20,9 @@
 //    private static double intakePower = 1;
 //    private static double outtakePower = 0.8;
 //    private static double transferPower = 0.6;
-//    private static double turretPower = 0.05;
-//    private static double turretStopPosition = 0.5;
+//    private static double turretPower = 0.1;
+//    private static double turretStep = 0.01;
+//    //continuous rotation with a servo programmed to non-CR...
 //
 //    // Declare OpMode members.
 //    private ElapsedTime runtime = new ElapsedTime();
@@ -37,8 +38,8 @@
 //    private DcMotor i;
 //    private DcMotor o;
 //    private DcMotor t;
-//    private CRServo turret1;
-//    private CRServo turret2;
+//    private Servo turret1;
+//    private Servo turret2;
 //
 //    //gamepad
 //    boolean prevRT, currRT = false;
@@ -51,6 +52,8 @@
 //    boolean currDpadRight = false;
 //    boolean prevDpadLeft = false;
 //    boolean currDpadLeft = false;
+//
+//    private double turretPosition = 0.5;
 //
 //    /*
 //     * Code to run ONCE when the driver hits INIT
@@ -67,17 +70,17 @@
 //        br  = hardwareMap.get(DcMotor.class, "br");
 //        bl = hardwareMap.get(DcMotor.class, "bl");
 //
-//        i = hardwareMap.get(DcMotor.class, "i");
-//        o = hardwareMap.get(DcMotor.class, "o");
-//        t = hardwareMap.get(DcMotor.class, "t");
-//        turret1 = hardwareMap.get(CRServo.class, "turret1");
-//        turret2 = hardwareMap.get(CRServo.class, "turret2");
+//        // i = hardwareMap.get(DcMotor.class, "i");
+//        // o = hardwareMap.get(DcMotor.class, "o");
+//        // t = hardwareMap.get(DcMotor.class, "t");
+//        turret1 = hardwareMap.get(Servo.class, "turret1");
+//        turret2 = hardwareMap.get(Servo.class, "turret2");
 //
 //        fr.setDirection(DcMotor.Direction.REVERSE);
 //        br.setDirection(DcMotor.Direction.REVERSE);
 ////        i.setDirection(DcMotor.Direction.REVERSE);
 ////        o.setDirection(DcMotor.Direction.REVERSE);
-//        t.setDirection(DcMotor.Direction.REVERSE);
+//        // t.setDirection(DcMotor.Direction.REVERSE);
 //
 //        // Tell the driver that initialization is complete.
 //        telemetry.addData("Status", "Hardware initialized");
@@ -122,7 +125,7 @@
 //        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 //        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 //
-//        o.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        // o.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 //
 //        telemetry.addData("Zero power behavior set to brake", "");
 //        telemetry.update();
@@ -227,29 +230,38 @@
 //            t.setPower(0);
 //        }
 //
+//        //turret hold right
 //        prevDpadRight = currDpadRight;
 //        currDpadRight = gamepad2.dpad_right;
-//        if (currDpadRight && !prevDpadRight)
+//        if (currDpadRight)
 //        {
-//            turret1.setPosition(turretStopPosition + turretPower);
-//            turret2.setPosition(turretStopPosition + turretPower);
+//            if (turretPosition < 1)
+//            {
+//                turretPosition += turretStep;
+//            }
 //        }
-//        else if (prevDpadRight && !currDpadRight) {
-//            turret1.setPosition(turretStopPosition);
-//            turret2.setPosition(turretStopPosition);
-//        }
+//        // else if (prevDpadRight && !currDpadRight) {
+//        //     // turret1.setPower(0);
+//        //     // turret2.setPower(0);
+//        // }
 //
+//        //turret hold left
 //        prevDpadLeft = currDpadLeft;
 //        currDpadLeft = gamepad2.dpad_left;
-//        if (currDpadLeft && !prevDpadLeft)
+//        if (currDpadLeft)
 //        {
-//            turret1.setPosition(turretStopPosition - turretPower);
-//            turret2.setPosition(turretStopPosition - turretPower);
+//            if (turretPosition > 0)
+//            {
+//                turretPosition -= turretStep;
+//            }
 //        }
-//        else if (prevDpadLeft && !currDpadLeft) {
-//            turret1.setPosition(turretStopPosition);
-//            turret2.setPosition(turretStopPosition);
-//        }
+//        turret1.setPosition(turretPosition);
+//        turret2.setPosition(turretPosition);
+//
+//        telemetry.addData("Turret target position", turretPosition);
+//        telemetry.addData("Turret 1 position", turret1.getPosition());
+//        telemetry.addData("Turret 2 position", turret2.getPosition());
+//
 //    } //end of loop()
 //
 //    /*

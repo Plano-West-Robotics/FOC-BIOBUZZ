@@ -43,6 +43,22 @@ public class Intake {
         }
     }
 
+    /***
+     *
+     * @param on true to turn on intake backward, false to turn off
+     */
+    public void setIntakeOnBackward(boolean on)
+    {
+        if (on)
+        {
+            intakeMotor.setPower(-INTAKE_POWER);
+        }
+        else
+        {
+            intakeMotor.setPower(0);
+        }
+    }
+
     public void stop()
     {
         intakeMotor.setPower(0);

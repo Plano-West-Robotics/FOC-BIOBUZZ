@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.hardware;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.hardware.wrappers.MotorWrapper;
 import org.firstinspires.ftc.teamcode.hardware.wrappers.CRServoWrapper;
+import org.firstinspires.ftc.teamcode.hardware.wrappers.ServoWrapper;
 
 public class Hardware
 {
@@ -10,7 +12,7 @@ public class Hardware
     public MotorWrapper intakeMotor;
     public MotorWrapper outtakeMotor;
     public MotorWrapper transferMotor;
-//    public CRServoWrapper turretServo1, turretServo2;
+    public ServoWrapper turretServo1, turretServo2;
     public MotorWrapper[] motors;
     public Hardware(HardwareMap hardwareMap)
     {
@@ -23,8 +25,8 @@ public class Hardware
         intakeMotor = new MotorWrapper(hardwareMap, "i", false);
         outtakeMotor = new MotorWrapper(hardwareMap, "o", false);
         transferMotor = new MotorWrapper(hardwareMap, "t", false);
-//        turretServo1 = new CRServoWrapper(hardwareMap,  "turret1");
-//        turretServo2 = new CRServoWrapper(hardwareMap,  "turret2");
+        turretServo1 = new ServoWrapper(hardwareMap,  "turret1");
+        turretServo2 = new ServoWrapper(hardwareMap,  "turret2");
 
         //reverse
         fr.reverse();
