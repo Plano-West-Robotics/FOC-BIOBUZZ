@@ -8,6 +8,9 @@
 //import com.qualcomm.robotcore.util.ElapsedTime;
 //import com.qualcomm.robotcore.util.Range;
 //
+////A - reverse intake/transfer
+////gamepad 1 B - flower intake
+////commented out: Y - stopper
 ////for OnBot
 //@TeleOp(name="Drive", group="2026")
 //public class Drive extends OpMode
@@ -18,11 +21,16 @@
 //
 //    //power levels
 //    private static double intakePower = 1;
-//    private static double outtakePower = 0.8;
+//    private static double outtakePower = 0.725;
 //    private static double transferPower = 0.6;
 //    private static double turretPower = 0.1;
 //    private static double turretStep = 0.01;
+//    private static double OUTTAKE_STEP = 0.025;
 //    //continuous rotation with a servo programmed to non-CR...
+//    private static double ARM_UP = 0.5;
+//    private static double ARM_DOWN = 0;
+//    private static double STOPPER_STOP = 0;
+//    private static double STOPPER_GO = 0.3;
 //
 //    // Declare OpMode members.
 //    private ElapsedTime runtime = new ElapsedTime();
@@ -39,7 +47,8 @@
 //    private DcMotor o;
 //    private DcMotor t;
 //    private Servo turret1;
-//    private Servo turret2;
+//    private Servo arm, stopper;
+//    //private Servo turret2;
 //
 //    //gamepad
 //    boolean prevRT, currRT = false;
@@ -52,6 +61,9 @@
 //    boolean currDpadRight = false;
 //    boolean prevDpadLeft = false;
 //    boolean currDpadLeft = false;
+//    boolean prevB, currB = false;
+//    boolean prevY, currY = false;
+//    boolean prevDpadUp, currDpadUp, prevDpadDown, currDpadDown = false;
 //
 //    private double turretPosition = 0.5;
 //
@@ -74,7 +86,9 @@
 //        // o = hardwareMap.get(DcMotor.class, "o");
 //        // t = hardwareMap.get(DcMotor.class, "t");
 //        turret1 = hardwareMap.get(Servo.class, "turret1");
-//        turret2 = hardwareMap.get(Servo.class, "turret2");
+//        arm = hardwareMap.get(Servo.class, "arm");
+//        //stopper = hardwareMap.get(Servo.class, "stopper");
+//        //turret2 = hardwareMap.get(Servo.class, "turret2");
 //
 //        fr.setDirection(DcMotor.Direction.REVERSE);
 //        br.setDirection(DcMotor.Direction.REVERSE);
@@ -256,12 +270,73 @@
 //            }
 //        }
 //        turret1.setPosition(turretPosition);
-//        turret2.setPosition(turretPosition);
+//        //turret2.setPosition(turretPosition);
 //
 //        telemetry.addData("Turret target position", turretPosition);
 //        telemetry.addData("Turret 1 position", turret1.getPosition());
-//        telemetry.addData("Turret 2 position", turret2.getPosition());
+//        //telemetry.addData("Turret 2 position", turret2.getPosition());
 //
+//        //B arm flower intake toggle
+//        prevB = currB;
+//        currB = gamepad1.b;
+//        if (currB && !prevB)
+//        {
+//            if (arm.getPosition() == ARM_DOWN)
+//            {
+//                arm.setPosition(ARM_UP);
+//            }
+//            else
+//            {
+//                arm.setPosition(ARM_DOWN);
+//            }
+//        }
+//
+//        //right trigger outtake toggle
+//        prevRT = currRT;
+//        currRT = right_trigger_pressed;
+//        if (currRT && !prevRT)
+//        {
+//            if (o.getPower() == 0)
+//            {
+//                o.setPower(outtakePower);
+//            }
+//            else
+//            {
+//                o.setPower(0);
+//            }
+//        }
+//  /*
+//        //Y stopper toggle
+//        prevY = currY;
+//        currY = gamepad2.y;
+//        if (currY && !prevY)
+//        {
+//            if (stopper.getPosition() == STOPPER_STOP)
+//            {
+//                stopper.setPosition(STOPPER_GO);
+//            }
+//            else
+//            {
+//                stopper.setPosition(STOPPER_STOP);
+//            }
+//        }
+//*/
+//        //dpad up / down outtake step
+//        prevDpadDown = currDpadDown;
+//        currDpadDown = gamepad2.dpad_down;
+//        if (currDpadDown && !prevDpadDown)
+//        {
+//            if (outtakePower > 0)
+//                outtakePower -= OUTTAKE_STEP;
+//        }
+//        prevDpadUp = currDpadUp;
+//        currDpadUp = gamepad2.dpad_up;
+//        if (currDpadUp && !prevDpadUp)
+//        {
+//            if (outtakePower < 1)
+//                outtakePower += OUTTAKE_STEP;
+//        }
+//        telemetry.addData("Outtake power: ", outtakePower);
 //    } //end of loop()
 //
 //    /*

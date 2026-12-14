@@ -48,6 +48,16 @@ public class Outtake {
         }
     }
 
+    public void setOuttakePow(double power)
+    {
+        outtakeMotor.setPower(power);
+    }
+
+    public Command setOuttakePower(double power)
+    {
+        return instant(() -> setOuttakePow(power));
+    }
+
     public Command spinOuttake(boolean on)
     {
         return instant(() -> setOuttakeOn(on));

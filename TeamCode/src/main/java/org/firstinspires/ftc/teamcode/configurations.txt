@@ -1,0 +1,19 @@
+---control hub---
+0 - fr
+1 - br
+2 - fl
+3 - bl
+encoder:
+I2C Bus 1: pinpoint (pinpoint)
+
+servo
+0 - stopper
+
+---expansion hub---
+0 - intake (i)
+1 - transfer (t)
+2 - outtake shooter (o)
+
+servo
+0 - turret (turret)
+1 - flower (arm)

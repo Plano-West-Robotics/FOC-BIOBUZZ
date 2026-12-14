@@ -25,6 +25,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 public class TestAuto extends OpMode
 {
     private static final int shootTime = 2000;
+    private static final double PRELOAD_POWER = 0.7;
 
     //hardware and stuff
     Hardware hardware;
@@ -92,7 +93,7 @@ public class TestAuto extends OpMode
     {
         return sequential(
                 transfer.spinTransfer(true),
-                outtake.spinOuttake(true),
+                outtake.setOuttakePower(PRELOAD_POWER),
                 waitMs(shootTime),
                 transfer.spinTransfer(false),
                 outtake.spinOuttake(false)

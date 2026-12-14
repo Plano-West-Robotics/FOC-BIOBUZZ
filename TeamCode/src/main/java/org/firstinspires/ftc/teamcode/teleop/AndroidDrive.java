@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -14,8 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
-@Disabled
-//@TeleOp(name="AndroidDrive", group="2026")
+@TeleOp(name="BackupDrive", group="2026")
 public class AndroidDrive extends OpMode
 {
     private static int SPEED = 1; //drivetrain speed
@@ -64,7 +64,15 @@ public class AndroidDrive extends OpMode
      * Code to run REPEATEDLY after the driver hits START but before they hit STOP
      */
     @Override
-    public void loop() {
+    public void loop()
+    {
+        drivetrain();
+        controls();
+        gamepads.update(gamepad1, gamepad2);
+    } //end of loop()
+
+    public void drivetrain()
+    {
         //drivetrain
         //https://gm0.org/en/latest/docs/software/tutorials/mecanum-drive.html
         //forward flipped
@@ -78,15 +86,11 @@ public class AndroidDrive extends OpMode
         double brPower = SPEED * (forwardY + strafeX - turn) / denominator;
         double blPower = SPEED * (forwardY - strafeX + turn) / denominator;
 
-        // telemetry.addData("Forward Y: ", forwardY);
-        // telemetry.addData("Strafe X: ", strafeX);
-        // telemetry.addData("Turn: ", turn);
-        // telemetry.addData("Denominator: ", denominator);
-        // telemetry.addData("fr Power: ", frPower);
-        // telemetry.update();
-
         hardware.drivetrainSetPower(frPower, flPower, brPower, blPower);
+    }
 
+    public void controls()
+    {
         //left trigger intake hold
         if (gamepads.justEnteredThreshold(Analog.GP2_LEFT_TRIGGER, GAMEPAD_THRESHOLD))
         {
@@ -149,8 +153,12 @@ public class AndroidDrive extends OpMode
             turret.moveLeft();
         }
 
-    } //end of loop()
-
+        //B toggle arm flower intake
+        if (gamepads.justPressed(Button.GP2_B))
+        {
+            intake.toggleArm();
+        }
+    }
     /*
      * Code to run ONCE after the driver hits STOP
      */

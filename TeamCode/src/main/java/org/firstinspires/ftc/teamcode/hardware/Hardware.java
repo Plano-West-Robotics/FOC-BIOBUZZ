@@ -12,7 +12,7 @@ public class Hardware
     public MotorWrapper intakeMotor;
     public MotorWrapper outtakeMotor;
     public MotorWrapper transferMotor;
-    public ServoWrapper turretServo1, turretServo2;
+    public ServoWrapper turretServo1, turretServo2, arm;
     public MotorWrapper[] motors;
     public Hardware(HardwareMap hardwareMap)
     {
@@ -22,11 +22,12 @@ public class Hardware
         bl = new MotorWrapper(hardwareMap, "bl", false);
 
         //=encoder
-        intakeMotor = new MotorWrapper(hardwareMap, "i", false);
+        intakeMotor = new MotorWrapper(hardwareMap, "i", false); //=
         outtakeMotor = new MotorWrapper(hardwareMap, "o", false);
         transferMotor = new MotorWrapper(hardwareMap, "t", false);
         turretServo1 = new ServoWrapper(hardwareMap,  "turret1");
         turretServo2 = new ServoWrapper(hardwareMap,  "turret2");
+        arm = new ServoWrapper(hardwareMap,  "arm");
 
         //reverse
         fr.reverse();
