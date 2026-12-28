@@ -25,8 +25,7 @@ public class Hardware
         intakeMotor = new MotorWrapper(hardwareMap, "i", false); //=
         outtakeMotor = new MotorWrapper(hardwareMap, "o", false);
         transferMotor = new MotorWrapper(hardwareMap, "t", false);
-        turretServo1 = new ServoWrapper(hardwareMap,  "turret1");
-        turretServo2 = new ServoWrapper(hardwareMap,  "turret2");
+        turretServo1 = new ServoWrapper(hardwareMap,  "turret");
         arm = new ServoWrapper(hardwareMap,  "arm");
 
         //reverse

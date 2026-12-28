@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.hardware.Hardware;
 import org.firstinspires.ftc.teamcode.hardware.wrappers.MotorWrapper;
 
 public class Outtake {
-    public static final double OUTTAKE_POWER = 0.83;
+    public static final double OUTTAKE_POWER = 0.775;
     public MotorWrapper outtakeMotor;
     public DcMotorEx outtakeMoterEx;
 

@@ -15,17 +15,20 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.Hardware;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 
+@Autonomous(name="TestAuto", group="2026")
 public class TestAuto extends OpMode
 {
     private static final int shootTime = 2000;
-    private static final double PRELOAD_POWER = 0.7;
+    private static final double PRELOAD_POWER = 0.775;
 
     //hardware and stuff
     Hardware hardware;
